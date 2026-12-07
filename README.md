@@ -62,7 +62,7 @@ firebase deploy --only functions,firestore:rules
 Then, in the Moonetix dashboard:
 
 1. Offerwalls, your offerwall, Integration: copy the App ID into `functions/.env` and the link hash salt into the `MOONETIX_LINK_SALT` secret.
-2. Postback page: copy the postback secret key into the `MOONETIX_POSTBACK_KEY` secret, and save this postback URL with the address the CLI printed:
+2. Your offerwall, Postback: copy the postback secret key into the `MOONETIX_POSTBACK_KEY` secret, and save this postback URL with the address the CLI printed:
 
 ```text
 https://us-central1-YOUR_PROJECT.cloudfunctions.net/moonetixPostback?tx={transaction_id}&user={user_id}&reward={reward}&status={status}&offer={offer_name}&hash={hash}
@@ -147,7 +147,7 @@ This deploys both functions to the emulator and checks credits, retries, 20 para
 With Moonetix, after you deploy:
 
 1. Offerwalls, your offerwall, Integration: under Integration status, use **Check a link** and compare **Test a link** for a UID with what `moonetixWallLink` returns for that user.
-2. Click **Send a test postback**, or use the Postback page. The function logs `test postback (not credited)` and answers 200. Set `MOONETIX_CREDIT_TEST_POSTBACKS=true` if you want the test to credit a test account.
+2. Click **Send a test postback**, or use the Postback section. The function logs `test postback (not credited)` and answers 200. Set `MOONETIX_CREDIT_TEST_POSTBACKS=true` if you want the test to credit a test account.
 3. Every attempt and the status your function returned is listed under Reports, Postbacks.
 4. Open the offerwall from a normal home or mobile connection. VPNs, proxies and data center networks see a block page.
 
